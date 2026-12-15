@@ -1,0 +1,321 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+/* v109 (Harbor, Nov 12): one typeface for the whole site — Roboto (Google Fonts, variable 100–900, with italics). */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+/* Caveat 600: the handwritten "co-researcher" note on GameCove's interview calls (Nov 21) */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+/* Page styles live in each page file; the header, Closing CTA and footer bring their own. Overrides below. */
+
+/* ================= Typeface: Roboto everywhere (v109, Harbor: "모든 폰트 Roboto") =================
+   Every text on every page — body, headings (formerly Newsreader), the Closing CTA (formerly Geist / SF Pro), the
+   About arrows (formerly Geist Mono), header, footer, form controls, chart labels (SVG text) and placeholders — is set
+   in Roboto. The page files still name their old fonts; this rule wins over all of them (including inline styles).
+   Weights stay as they were (Regular 400 for the former serif headings, Medium 500 where Geist Medium was used).
+   Kept on purpose, because they show something rather than set text:
+   - the handwriting on the Trust Bank Define whiteboard (Caveat / Kalam), which imitates handwritten sticky notes;
+   - the handwritten "co-researcher" note on GameCove's interview calls (Caveat, Nov 21);
+   - the Lato specimen in GameCove's design-system section, which shows that product's typeface by name.
+   The Harbor logos are drawn shapes (SVG paths), not text; their wordmark is outlined Roboto since v110. */
+html, body, button, input, select, textarea,
+body *:not([style*="Caveat"]):not([style*="Kalam"]):not([style*="Lato"]),
+body *::before, body *::after, body *::placeholder {
+  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+}
+/* former serif display / headings keep the Regular weight they had in Newsreader */
+.hb .hx .serif, .hb .hx .serif *, .hb .mm .mm-name { font-weight: 400; }
+
+/* About topics (Pages.tsx): the 160×200 hover picture / clip sits over its word, so Tailwind's
+   `img, video { max-width: 100% }` would squeeze it to the word's width on short words ("Clarity," → 112px). v115 */
+.hb .abk-tp img, .hb .abk-tp video { max-width: none; }
+
+/* Selected work (Home.tsx): the ETO Markets logo stacks its mark beside two lines of type, so at the 40px every other
+   logo uses it read far smaller than UTrada's (Harbor, v118). It takes its Figma size instead — 775:8, the 312×125
+   logo fitted into 182×70 → 175×70 — which puts it level with UTrada's wordmark. */
+.pl-logo[src*="/eto/eto-logo"] { height: 70px; }
+
+/* ================= Project pages: the main page's type system (v104, Harbor, Nov 10; typeface Roboto since v109) =================
+   - page title → Display/Hero 64/72, -2% (Trust Bank, GameCove); UTrada's title is the project name alone →
+     Display/Project 96/96, -3%, like the names in Selected work
+   - section headings (h2) → Heading/Section 48/56, -2%
+   - sub-headings and card titles (h3, GameCove's h4 / "The problem" labels, Trust Bank's 23px card titles) → 24/32
+   - large statements and big numbers (Trust Bank's 50px insight line, the 52–56px stats) → Regular, 48/56 or 56/64
+   - "Next case study" project name → Display/Project (clamp 64–96px), like Selected work
+   Body copy, labels, chips, buttons and the small bold UI labels keep their own weights. */
+.hb.tb main h1, .hb.gc .gc4 .g-h1, .hb.ut .ut-hero h1,
+.hb.tb main h2, .hb.gc .gc4 .g-h2, .hb.ut .ut-main h2,
+.hb.tb main h3, .hb.gc .gc4 .g-h3, .hb.gc .gc4 .g-h4, .hb.gc .gc4 .g-ov-k,
+.hb.tb main [class*="text-[23px]"], .hb.tb main [class*="md:text-[50px]"], .hb.tb main [class*="text-[52px]"], .hb.gc .gc4 .g-num,
+.hb.tb .next-name, .hb.gc .next-name, .hb.ut .next-name {
+  font-weight: 400 !important;
+}
+/* Display/Hero */
+.hb.tb main h1 { font-size: 64px !important; line-height: 72px !important; letter-spacing: -0.02em !important; }
+.hb.gc .gc4 .g-h1 { font-size: clamp(44px, 4.4vw, 64px); line-height: 1.125; letter-spacing: -0.02em; }
+/* Display/Project */
+.hb.ut .ut-hero h1 { font-size: clamp(64px, 5vw, 96px); line-height: 1; letter-spacing: -0.03em; }
+.hb.tb .next-name, .hb.gc .next-name, .hb.ut .next-name { font-size: clamp(64px, 5vw, 96px); line-height: 1; letter-spacing: -0.03em; }
+/* Heading/Section */
+.hb.tb main h2, .hb.gc .gc4 .g-h2, .hb.ut .ut-main h2 { font-size: 48px !important; line-height: 56px !important; letter-spacing: -0.02em !important; }
+.hb.tb main [class*="md:text-[50px]"] { font-size: 48px !important; line-height: 56px !important; letter-spacing: -0.02em !important; }
+/* sub-headings / card titles */
+.hb.tb main h3, .hb.gc .gc4 .g-h3, .hb.gc .gc4 .g-h4, .hb.gc .gc4 .g-ov-k, .hb.tb main [class*="text-[23px]"] {
+  font-size: 24px !important; line-height: 32px !important; letter-spacing: -0.01em !important; }
+/* big numbers */
+.hb.tb main [class*="text-[52px]"] { font-size: 56px !important; line-height: 64px !important; letter-spacing: -0.02em !important; }
+.hb.gc .gc4 .g-num { letter-spacing: -0.02em; }
+@media (max-width: 767px) {
+  .hb.tb main h1 { font-size: 44px !important; line-height: 52px !important; }
+  .hb.tb main h2, .hb.gc .gc4 .g-h2, .hb.ut .ut-main h2, .hb.tb main [class*="md:text-[50px]"] { font-size: 36px !important; line-height: 44px !important; }
+}
+
+/* ================= Responsive pass (v119, Harbor: "good enough on mobile") =================
+   Checked page by page at 390px (phone) and 768px (tablet); the desktop (1920) layout is untouched.
+   - Main hero: the quote ticker is one 32px line that slides; at 20px the longer quotes ran past a phone's edge and
+     were cut, so phones set it in 16px (still one line, same slide).
+   - "Next case study": the 64px minimum pushed the arrow onto its own line on phones → 48/56 on phones, one line.
+   - GameCove hero: on desktop the dashboard grows to fill the screen as you scroll; on a phone that zoom (×4.8) only
+     showed a blurred corner of it, so phones keep the picture still at its size in the column.
+   - The header's menu for phones lives in SiteHeaderB.tsx; Trust Bank's affinity board scrolls shorter on phones
+     (AffinityScroll.tsx). */
+@media (max-width: 600px) {
+  .hb .hx-quote, .hb .qt-line { font-size: 16px !important; }
+  .hb .qt-line { white-space: nowrap !important; }
+  .hb.tb .next-name, .hb.gc .next-name, .hb.ut .next-name { font-size: 48px !important; line-height: 56px !important; letter-spacing: -0.02em !important; white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  .hb.gc .gc4 .g-banner.g-video { transform: none !important; }
+}
+
+/* ================= GameCove hero video bar = Trust Bank's (v104, Harbor: "too square") =================
+   GameCove's body squares every corner (GameCove.tsx). The video's controls are let off that rule so they match the
+   Trust Bank hero exactly: 4px rounded progress / volume track, round 12px thumb, round 36px buttons with a soft white
+   hover, pause bars with rounded ends, 16px time. */
+.hb.gc .gc4 .hv-controls .g-range { height: 4px; border-radius: 9999px !important; }
+.hb.gc .gc4 .hv-controls input[type=range]::-webkit-slider-thumb { width: 12px; height: 12px; border-radius: 9999px !important; }
+.hb.gc .gc4 .hv-controls input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 9999px !important; }
+.hb.gc .gc4 .hv-controls .hv-btn { border-radius: 9999px !important; }
+.hb.gc .gc4 .hv-controls .hv-btn rect { rx: 1px; ry: 1px; }
+
+/* footer (Footer.tsx): its top line is drawn inside the box, like Figma's inside stroke */
+footer.ft { border-top: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+
+/* main: fix specificity clashes with `.hb a { color: inherit }` */
+.hb .btn-sm, .hb .btn-light { color: #0F0F0F; }
+.hb .site.scrolled .btn-sm { color: #FFFFFF; }
+.hb .btn-ghost { color: #FFFFFF; }
+.hb .btn-ghost:hover { color: #0F0F0F; }
+/* main: the tab row re-renders its className every step, which would wipe the reveal's `.in` class */
+.hb .tabs[data-reveal] { opacity: 1; transform: none; }
+
+/* Trust Bank: square HMW cards made their grid columns grow past the page — let columns shrink */
+.hb.tb .hmw { grid-template-columns: 440px minmax(0, 1fr); }
+.hb.tb .hmw-cards, .hb.tb .ideas, .hb.tb .patterns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hb.tb .hmw-card { aspect-ratio: auto; min-height: 300px; }
+@media (max-width: 1280px) {
+  .hb.tb .hmw { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .hb.tb .hmw-cards, .hb.tb .ideas, .hb.tb .patterns { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ================= Phones: one type scale, bigger media, no hover (Nov 21, Harbor) =================
+   Harbor, on the phone layout: "모바일 전용 폰트로 — 너무 커", "영상이 너무 작아", "모바일은 호버가 없잖아".
+   One type scale for phones (≤ 600px wide), on the 8-grid, used by every page (it overrides each page's own phone sizes):
+   - Display (page titles, main hero)                     32/40, -2%
+   - Section heading (h2)                                 28/36, -1%
+   - Statement (HMW, research question, insight, takeaway) 24/32
+   - Sub-heading / card title (h3, h4)                    20/28
+   - Big number                                           40/48, -2%
+   - Lead 18/28 · Body 16/26 (nothing under 16px)
+   - Project name in Selected work 40/48 · Next case study 32/40 · Mobile menu 24/32
+   Kept as designed: text inside product mock-ups and charts (ETO's dashboard concept, GameCove's data cards, UTrada's trust
+   chart), Trust Bank's affinity-board notes (drawn to scale) and the Selected work GIFs' own type.
+   Media: the hero films (Trust Bank, GameCove, UTrada, ETO Markets) and the Selected work GIFs run edge to edge on phones
+   (393 instead of 329–353 px on an iPhone 16: 11–19% bigger); GameCove's interview pictures too (see the note below).
+   Touch: hover effects are off on touch screens and phone widths, so a tap no longer leaves a row grey and the others
+   faded; the line cursor is off there too (cursor.tsx). */
+@media (max-width: 600px) {
+  /* ---- Display 32/40 ---- */
+  .hb .hx-h1 { font-size: 32px !important; line-height: 40px !important; }
+  .hb .hx-h1 .ln { gap: 8px !important; }
+  .hb .hx .w { line-height: 40px !important; }
+  .hb.tb main h1, .hb.gc .gc4 .g-h1, .hb.u7 .u7-h1, .hb.e5 .e5-h1,
+  .hb .abk-h1, .hb .abk-h1 .ln, .hb .abk-h1 .w {
+    font-size: 32px !important; line-height: 40px !important; letter-spacing: -0.02em !important; }
+
+  /* ---- Section heading 28/36 ---- */
+  .hb .pl-title, .hb.tb main h2, .hb.gc .gc4 .g-h2, .hb.gc .gc4 .ts-h2, .hb.u7 .u7-h2, .hb.e5 .e5-h2, .hb .abk-h2 {
+    font-size: 28px !important; line-height: 36px !important; letter-spacing: -0.01em !important; }
+
+  /* ---- Statement 24/32 ---- */
+  .hb.tb main [class*="md:text-[50px]"], .hb.tb main [class*="md:text-[50px]"] span,
+  .hb.tb main p[class^="text-[32px]"]:not(.absolute), .hb.tb main p[class*=" text-[32px]"]:not(.absolute),
+  .hb.gc .gc4 .rq-q, .hb.gc .gc4 .hmw5-q, .hb.gc .gc4 .ts-qt,
+  .hb.u7 .u7-hmw, .hb.u7 .u7-insight, .hb.u7 .u7-take .t, .hb.e5 .e5-take .t, .hb.e5 .e5-quote p, .hb .abk-cap .ln {
+    font-size: 24px !important; line-height: 32px !important; letter-spacing: -0.01em !important; }
+
+  /* ---- Sub-heading / card title 20/28 ---- */
+  .hb.tb main h3, .hb.tb main [class*="text-[23px]"], .hb.tb main p[class^="text-[25px]"], .hb.tb main p[class*=" text-[25px]"],
+  .hb.tb main [class*=" text-[22px]"], .hb.tb main [class^="text-[22px]"],
+  .hb.gc .gc4 .g-h3, .hb.gc .gc4 .g-h4, .hb.gc .gc4 .g-ov-k, .hb.gc .gc4 .g-h3l, .hb.gc .gc4 .emp-h, .hb.gc .gc4 .insc-t, .hb.gc .gc4 .rf-nh,
+  .hb.gc .gc4 .emp-head .n, .hb.gc .gc4 .emp-head .t,
+  .hb.u7 .u7-h3, .hb.u7 .u7-rt, .hb.u7 .u7-story h3, .hb.u7 .u7-persona h3, .hb.u7 .u7-princ b,
+  .hb.e5 .e5-rt, .hb.e5 .e5-rlist h3, .hb.e5 .e5-tierlist h3, .hb.e5 .e5-cols4 h3, .hb.e5 .e5-cols3 h3, .hb .abk-tp {
+    font-size: 20px !important; line-height: 28px !important; letter-spacing: -0.005em !important; }
+
+  /* ---- Big number 40/48 ---- */
+  .hb.tb main [class*="text-[52px]"], .hb.gc .gc4 .g-num, .hb.gc .gc4 .ts-big, .hb.gc .gc4 .ts-counts b, .hb.u7 .u7-stats .n, .hb.e5 .e5-rcard .big {
+    font-size: 40px !important; line-height: 48px !important; letter-spacing: -0.02em !important; }
+
+  /* ---- Lead 18/28 · body 16/26 ---- */
+  .hb.tb main p[class^="text-[24px]"]:not(.absolute), .hb.tb main p[class*=" text-[24px]"]:not(.absolute),
+  .hb.tb main [class^="text-[20px]"], .hb.tb main [class*=" text-[20px]"], .hb.gc .gc4 .g-lead {
+    font-size: 18px !important; line-height: 28px !important; }
+  .hb .pl-desc p,
+  .hb.tb main [class^="text-[18px]"]:not(.absolute), .hb.tb main [class*=" text-[18px]"]:not(.absolute),
+  .hb.gc .gc4 .g-body, .hb.gc .gc4 .emp-p, .hb.gc .gc4 .emp-lead, .hb.gc .gc4 .insc-q, .hb.gc .gc4 .ts-sub, .hb.gc .gc4 .rq-origin,
+  .hb.u7 .u7-body, .hb.u7 .u7-sub, .hb.u7 .u7-meta p, .hb.u7 .u7-find .lead, .hb.u7 .u7-find .meant p, .hb.u7 .u7-goals p,
+  .hb.u7 .u7-princ p, .hb.u7 .u7-gaps p, .hb.u7 .u7-steps p, .hb.u7 .u7-tasks p, .hb.u7 .u7-log li, .hb.u7 .u7-story ul li,
+  .hb.u7 .u7-persona .hd p, .hb.u7 .u7-take .d,
+  .hb.e5 .e5-body, .hb.e5 .e5-sub, .hb.e5 .e5-meta p, .hb.e5 .e5-rlist p, .hb.e5 .e5-nextq, .hb.e5 .e5-ms-cap, .hb.e5 .e5-take .d {
+    font-size: 16px !important; line-height: 26px !important; }
+
+  /* ---- Selected work, next case study, mobile menu ---- */
+  .hb .pl-name { font-size: 40px !important; line-height: 48px !important; letter-spacing: -0.02em !important; }
+  .hb.tb .next-name, .hb.gc .next-name, .hb.ut .next-name, .hb.e5 .e5-next .next-name {
+    font-size: 32px !important; line-height: 40px !important; letter-spacing: -0.02em !important; }
+  .hdrb .mnav .nm { font-size: 24px !important; line-height: 32px !important; }
+
+  /* ---- Media edge to edge (the page's side margin pulled back) ---- */
+  .hb .pl-media { width: auto !important; margin-left: -32px; margin-right: -32px; }
+  .hb.tb main section:first-of-type .mt-10.relative { margin-left: -24px; margin-right: -24px; }
+  .hb.tb main section:first-of-type .mt-10.relative > div { border-radius: 0 !important; }
+  .hb.gc .gc4 .g-hero .g-banner.g-video { width: auto !important; margin-left: -20px; margin-right: -20px; }
+  .hb.u7 .u7-slot, .hb.e5 .e5-slot { margin-left: -20px; margin-right: -20px; }
+}
+
+/* ---- no hover on touch screens or phone widths: a tap shouldn't leave hover looks behind ---- */
+@media (hover: none), (max-width: 600px) {
+  .pl-list:hover .pl-item:not(:hover) .pl-desc p, .pl-list:focus-within .pl-item:not(:focus-within) .pl-desc p,
+  .pl-list:hover .pl-item:not(:hover) .pl-name, .pl-list:focus-within .pl-item:not(:focus-within) .pl-name { opacity: 1 !important; }
+  .hb a.pl-link:hover { background: transparent !important; }
+  .pl-item + .pl-item .pl-row { box-shadow: inset 0 1px 0 #DBDBD9 !important; }
+  .hb .pl-shot { opacity: 1 !important; transform: none !important; }
+  .hb .pl-logo { display: none !important; }
+  .hb .next-card:hover .next-name, .hb .next-card:hover .go { transform: none !important; }
+  .hb.e5 .e5-stills figure:hover .fr { transform: none !important; box-shadow: inset 0 0 0 1px var(--cline) !important; }
+  .hb.e5 .e5-research figure:hover .ph img, .hb.u7 .u7-find:hover .tile > img:first-child { transform: none !important; }
+  .hb.u7 .u7-btn:hover { transform: none !important; }
+}
+
+/* ================= GameCove: "co-researcher" on the interview calls (Nov 21, Harbor) =================
+   Harbor: in "03 What interviews showed", the woman in the left tile of all three calls is her co-researcher. Point at
+   her by hand and write "co-researcher" in sky-blue handwriting over a black strip (like the notes on
+   benji.org/stageshow, but kept close to what they point at).
+   It is drawn on the picture itself (GameCove's emp-3b.webp, 1216 x 616), so it shows in the desktop pinned panel and
+   in the phone list alike:
+   - ::after = three hand-drawn arrows from the label to her in each call (Nov 21, Harbor: no circles, just the three
+     lines as arrows), drawn in the picture's own units so they stay on her at every size;
+   - ::before = the handwritten label (Caveat, 30px; 22px on phones).
+   The label is a CSS pseudo-element, so screen readers skip it; the picture's alt text already describes the calls. */
+.hb.gc .gc4 .emp-vis:has(> img[src*="emp-3b"]) { position: relative; }
+.hb.gc .gc4 .emp-vis:has(> img[src*="emp-3b"]) > img { display: block; }
+.hb.gc .gc4 .emp-vis:has(> img[src*="emp-3b"])::after { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 100%;
+  aspect-ratio: 1216 / 616; pointer-events: none; background: no-repeat 0 0 / 100% 100%
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1216 616' preserveAspectRatio='none' fill='none' stroke='%237DD3FC' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M262 312 C225 298 192 276 172 244'/%3E%3Cpath d='M173 268 L172 244 L193 255'/%3E%3Cpath d='M262 328 C226 346 190 400 174 438'/%3E%3Cpath d='M193 424 L174 438 L171 414'/%3E%3Cpath d='M470 316 C540 306 612 296 652 266'/%3E%3Cpath d='M628 269 L652 266 L643 288'/%3E%3C/svg%3E"); }
+.hb.gc .gc4 .emp-vis:has(> img[src*="emp-3b"])::before { content: "co-researcher"; position: absolute; z-index: 2; left: 30%; top: 51.6%;
+  transform: translate(-50%, -50%) rotate(-3deg); padding: 0 10px; background: #0B0B0D; pointer-events: none; white-space: nowrap;
+  font-family: "Caveat", cursive !important; font-size: 30px; font-weight: 600; line-height: 34px; color: #7DD3FC; }
+@media (max-width: 600px) {
+  .hb.gc .gc4 .emp-vis:has(> img[src*="emp-3b"])::before { font-size: 22px; line-height: 26px; padding: 0 6px; }
+  /* phones: the interview pictures run edge to edge (the page's 20px side margin pulled back) so the calls read bigger */
+  .hb.gc .gc4 .emp-narrow .emp-panel { margin-left: -20px; margin-right: -20px; padding: 24px 12px !important; }
+}
+
+/* ================= Phones: tighter vertical rhythm (Nov 21, Harbor: "스크롤할 때 간격이 너무 크면 안 돼") =================
+   On a phone every empty 120px is a thumb-scroll with nothing new on screen, so at ≤ 600px:
+   - sections 64px top and bottom (page heroes 96px on top to clear the 64px header bar);
+   - big gaps inside a section (80–160px) → 40–56px; "Next case study" 140px → 64px;
+   - Trust Bank's affinity board no longer pins for a long scroll on phones: it shows its finished 3-pattern board in
+     place (AffinityScroll.tsx), which removed about 1,000px of scrolling past a board too small to read. */
+@media (max-width: 600px) {
+  /* main page */
+  .hb .pl-sec { padding-top: 64px !important; padding-bottom: 64px !important; }
+  .hb .pl-title { margin-bottom: 32px !important; }
+  .hb .pl-row { padding-top: 32px !important; padding-bottom: 32px !important; gap: 16px !important; }
+  .hb .next-card { padding-top: 64px !important; padding-bottom: 64px !important; }
+
+  /* Trust Bank (Tailwind values in the class names) */
+  .hb.tb main section[class*="pt-["], .hb.tb main section[class*="py-["], .hb.tb main div[class*="pt-[120px]"] { padding-top: 64px !important; }
+  .hb.tb main section[class*="pb-["], .hb.tb main section[class*="py-["], .hb.tb main div[class*="pb-[120px]"], .hb.tb main div[class*="pb-[80px]"] { padding-bottom: 64px !important; }
+  .hb.tb main section:first-of-type { padding-top: 96px !important; padding-bottom: 48px !important; }
+  .hb.tb main [class^="mt-[160px]"], .hb.tb main [class*=" mt-[160px]"], .hb.tb main [class^="mt-[120px]"], .hb.tb main [class*=" mt-[120px]"],
+  .hb.tb main [class^="mt-[100px]"], .hb.tb main [class*=" mt-[100px]"] { margin-top: 56px !important; }
+  .hb.tb main [class^="mt-[80px]"], .hb.tb main [class*=" mt-[80px]"], .hb.tb main [class^="mt-[70px]"], .hb.tb main [class*=" mt-[70px]"] { margin-top: 40px !important; }
+  .hb.tb main [class^="mt-[60px]"], .hb.tb main [class*=" mt-[60px]"], .hb.tb main [class^="mt-[64px]"], .hb.tb main [class*=" mt-[64px]"] { margin-top: 32px !important; }
+  .hb.tb main [class^="gap-[60px]"], .hb.tb main [class*=" gap-[60px]"] { gap: 40px !important; }
+
+  /* GameCove */
+  .hb.gc .gc4 .g-hero { padding-top: 96px !important; }
+  .hb.gc .gc4 .g-sec { padding-top: 64px !important; }
+  .hb.gc .gc4 .g-sec.g-final, .hb.gc .gc4 .g-sec.it, .hb.gc .gc4 .g-sec.last { padding-bottom: 64px !important; }
+  .hb.gc .gc4 .g-sec.last { padding-top: 64px !important; }
+  .hb.gc .gc4 .dv { margin-top: 56px !important; }
+  .hb.gc .gc4 .mt-80, .hb.gc .gc4 .ts-q, .hb.gc .gc4 .ts-stack, .hb.gc .gc4 .ts-nums, .hb.gc .gc4 .ts-iter, .hb.gc .gc4 .ts-follow { margin-top: 48px !important; }
+  .hb.gc .gc4 .mt-56, .hb.gc .gc4 .g-ov, .hb.gc .gc4 .g-meta, .hb.gc .gc4 .g-hero .g-banner.g-video { margin-top: 40px !important; }
+
+  /* UTrada */
+  .hb.u7 .u7-hero { padding-top: 96px !important; padding-bottom: 56px !important; }
+  .hb.u7 .u7-sec, .hb.u7 .u7-pr { padding-top: 64px !important; padding-bottom: 64px !important; }
+  .hb.u7 .u7-take { padding-top: 64px !important; }
+  .hb.u7 .mt96, .hb.u7 .mt120 { margin-top: 48px !important; }
+  .hb.u7 .mt64 { margin-top: 40px !important; }
+  .hb.u7 .u7-rows { gap: 40px !important; }
+
+  /* ETO Markets */
+  .hb.e5 .e5-hero { padding-top: 96px !important; padding-bottom: 56px !important; }
+  .hb.e5 .e5-sec { padding-top: 64px !important; padding-bottom: 64px !important; }
+  .hb.e5 .mt120 { margin-top: 56px !important; }
+  .hb.e5 .mt64, .hb.e5 .e5-meta { margin-top: 40px !important; }
+  .hb.e5 .e5-stack64 { gap: 40px !important; }
+}
+
+/* ================= Laptop and tablet widths (Nov 21, Harbor: "responsive 오류 안 나게 — 채용자들은 데스크탑으로 봐") =================
+   Checked every page at 1920 / 1600 / 1440 / 1280 / 1180 / 1024 / 900 / 768 / 600 / 393 for text running off the screen,
+   text over text, and numbers spilling out of their cards. What was wrong, and the fix:
+   - The chapter rail on the left of the case studies (.stoc, the short dashes) is fixed 16-64px from the screen's edge.
+     The pages' text starts at the 1440 column's edge, which is only clear of the rail from 1600px wide; on 1440 / 1366 /
+     1280 laptops the dashes sat on top of the headings ("Impact", "View Website", "TAKEAWAYS"). It now shows only
+     where it has its own margin (1600px and wider). The chapter meter in the header still gives the contents.
+   - Trust Bank's Impact row (23/30 · 85 · 6/6) had fixed 355 + 356px columns, so under ~1200px it ran off the right edge.
+     Its columns now share the space, and the 370px label column lets its right side shrink; from 768 to 1023px the
+     label sits above its text (as on phones) so the three numbers keep their room.
+   - ETO Markets' result cards: at 901-1279px the 56px number ("77% fewer") filled the whole card and the 9 red squares
+     ran 33px out of it. The number is 44/52 there, and the squares narrow to fit (never wider than their 20px). */
+@media (max-width: 1599px) {
+  .hb .stoc { display: none !important; }
+}
+
+/* Trust Bank: label | text rows and the Impact numbers */
+@media (min-width: 640px) {
+  .hb.tb main [class*="sm:grid-cols-[355px_356px_1fr]"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .hb.tb main [class*="md:grid-cols-[370px_1fr]"] { grid-template-columns: 370px minmax(0, 1fr); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hb.tb main [class*="md:grid-cols-[370px_1fr]"] { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+}
+
+/* ETO Markets: result cards */
+.hb.e5 .e5-rcard .sq { flex: 0 1 auto; min-width: 0; }
+.hb.e5 .e5-rcard .sq i { flex: 0 1 20px; min-width: 4px; }
+@media (min-width: 901px) and (max-width: 1279px) {
+  .hb.e5 .e5-rcard .big { font-size: 44px; line-height: 52px; }
+}

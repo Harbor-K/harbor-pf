@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PROJECTS: "portfolio-1 portfolio-2"
+  PROJECTS: "portfolio-1 portfolio-2 jihyun_portfolio"
 
 jobs:
   build:
